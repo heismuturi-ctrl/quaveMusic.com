@@ -6,6 +6,7 @@ import ReleaseArtwork from "@/components/ReleaseArtwork";
 import ReleaseTracks from "@/components/ReleaseTracks";
 import ReleaseMetadata from "@/components/ReleaseMetadata";
 import DistributionSettings from "@/components/DistributionSettings";
+import ReleaseReview from "@/components/ReleaseReview";
 export default function CreateReleasePage() {
   const [releaseType, setReleaseType] = useState("Single");
 
@@ -124,6 +125,8 @@ export default function CreateReleasePage() {
 <ReleaseMetadata />
 
 <DistributionSettings />
+
+ <ReleaseReview />
             
           </div>
         </div>
