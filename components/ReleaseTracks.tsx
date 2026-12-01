@@ -1,28 +1,16 @@
 
 "use client";
 
-import { useState, type ChangeEvent } from "react";
-
-type Track = {
-  id: number;
-  title: string;
-  featuredArtist: string;
-  audioFile: File | null;
-};
+import type { ChangeEvent } from "react";
+import { useReleaseForm } from "@/components/ReleaseFormContext";
 
 export default function ReleaseTracks() {
-  const [tracks, setTracks] = useState<Track[]>([
-    {
-      id: 1,
-      title: "",
-      featuredArtist: "",
-      audioFile: null,
-    },
-  ]);
+  const { release, setTracks } = useReleaseForm();
+  const tracks = release.tracks;
 
   function addTrack() {
-    setTracks((previous) => [
-      ...previous,
+    setTracks([
+      ...tracks,
       {
         id: Date.now(),
         title: "",
@@ -33,9 +21,7 @@ export default function ReleaseTracks() {
   }
 
   function removeTrack(id: number) {
-    setTracks((previous) =>
-      previous.filter((track) => track.id !== id)
-    );
+    setTracks(tracks.filter((track) => track.id !== id));
   }
 
   function updateTrack(
@@ -43,8 +29,8 @@ export default function ReleaseTracks() {
     field: "title" | "featuredArtist",
     value: string
   ) {
-    setTracks((previous) =>
-      previous.map((track) =>
+    setTracks(
+      tracks.map((track) =>
         track.id === id
           ? { ...track, [field]: value }
           : track
@@ -60,14 +46,14 @@ export default function ReleaseTracks() {
 
     if (!file) return;
 
-    if (file.type && !file.type.startsWith("audio/")) {
+    if (!file.type.startsWith("audio/")) {
       alert("Please select a valid audio file.");
       event.target.value = "";
       return;
     }
 
-    setTracks((previous) =>
-      previous.map((track) =>
+    setTracks(
+      tracks.map((track) =>
         track.id === id
           ? { ...track, audioFile: file }
           : track
@@ -76,26 +62,22 @@ export default function ReleaseTracks() {
   }
 
   function moveTrack(id: number, direction: number) {
-    setTracks((previous) => {
-      const currentIndex = previous.findIndex(
-        (track) => track.id === id
-      );
+    const currentIndex = tracks.findIndex(
+      (track) => track.id === id
+    );
 
-      const newIndex = currentIndex + direction;
+    const newIndex = currentIndex + direction;
 
-      if (newIndex < 0 || newIndex >= previous.length) {
-        return previous;
-      }
+    if (newIndex < 0 || newIndex >= tracks.length) return;
 
-      const updated = [...previous];
+    const updated = [...tracks];
 
-      [updated[currentIndex], updated[newIndex]] = [
-        updated[newIndex],
-        updated[currentIndex],
-      ];
+    [updated[currentIndex], updated[newIndex]] = [
+      updated[newIndex],
+      updated[currentIndex],
+    ];
 
-      return updated;
-    });
+    setTracks(updated);
   }
 
   return (
@@ -117,7 +99,6 @@ export default function ReleaseTracks() {
       </div>
 
       <div className="space-y-5">
-
         {tracks.map((track, index) => (
           <div
             key={track.id}
@@ -134,7 +115,6 @@ export default function ReleaseTracks() {
                   onClick={() => moveTrack(track.id, -1)}
                   disabled={index === 0}
                   className="border border-[#39453c] rounded-lg px-3 py-1 disabled:opacity-30"
-                  aria-label="Move track up"
                 >
                   ↑
                 </button>
@@ -144,7 +124,6 @@ export default function ReleaseTracks() {
                   onClick={() => moveTrack(track.id, 1)}
                   disabled={index === tracks.length - 1}
                   className="border border-[#39453c] rounded-lg px-3 py-1 disabled:opacity-30"
-                  aria-label="Move track down"
                 >
                   ↓
                 </button>
@@ -162,7 +141,6 @@ export default function ReleaseTracks() {
             </div>
 
             <div className="space-y-4">
-
               <div>
                 <label className="block text-sm mb-2">
                   Track Title
@@ -172,11 +150,7 @@ export default function ReleaseTracks() {
                   type="text"
                   value={track.title}
                   onChange={(e) =>
-                    updateTrack(
-                      track.id,
-                      "title",
-                      e.target.value
-                    )
+                    updateTrack(track.id, "title", e.target.value)
                   }
                   placeholder="Enter track title"
                   className="w-full bg-[#111614] border border-[#303b33] rounded-lg p-3 outline-none focus:border-[#b5e853]"
@@ -211,9 +185,7 @@ export default function ReleaseTracks() {
                 <input
                   type="file"
                   accept="audio/*"
-                  onChange={(e) =>
-                    uploadAudio(track.id, e)
-                  }
+                  onChange={(e) => uploadAudio(track.id, e)}
                   className="w-full text-sm text-gray-400 file:bg-[#b5e853] file:text-black file:font-semibold file:border-0 file:rounded-lg file:px-4 file:py-2 file:mr-3"
                 />
 
@@ -223,11 +195,9 @@ export default function ReleaseTracks() {
                   </p>
                 )}
               </div>
-
             </div>
           </div>
         ))}
-
       </div>
 
       <button
@@ -241,3 +211,5 @@ export default function ReleaseTracks() {
     </section>
   );
 }
+
+      
