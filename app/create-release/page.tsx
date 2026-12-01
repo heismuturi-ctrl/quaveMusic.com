@@ -2,7 +2,7 @@
 "use client";
 
 import { useState } from "react";
-
+import ReleaseArtwork from "@/components/ReleaseArtwork";
 export default function CreateReleasePage() {
   const [releaseType, setReleaseType] = useState("Single");
 
@@ -114,7 +114,7 @@ export default function CreateReleasePage() {
                 Continue to Artwork →
               </button>
             </div>
-
+<ReleaseArtwork />
           </div>
         </div>
 
