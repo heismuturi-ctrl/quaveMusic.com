@@ -1,7 +1,14 @@
 
 "use client";
 
+import { useReleaseForm } from "@/components/ReleaseFormContext";
+
 export default function ReleaseMetadata() {
+  const { release, updateMetadata, updateRelease } =
+    useReleaseForm();
+
+  const metadata = release.metadata;
+
   return (
     <section className="bg-[#111614] border border-[#263029] rounded-2xl p-6 md:p-8 mt-8">
 
@@ -21,6 +28,10 @@ export default function ReleaseMetadata() {
           </label>
           <input
             type="date"
+            value={metadata.releaseDate}
+            onChange={(e) =>
+              updateMetadata({ releaseDate: e.target.value })
+            }
             className="w-full bg-[#080b0a] border border-[#303b33] rounded-lg p-3 text-white"
           />
         </div>
@@ -31,6 +42,12 @@ export default function ReleaseMetadata() {
           </label>
           <input
             type="date"
+            value={metadata.originalReleaseDate}
+            onChange={(e) =>
+              updateMetadata({
+                originalReleaseDate: e.target.value,
+              })
+            }
             className="w-full bg-[#080b0a] border border-[#303b33] rounded-lg p-3 text-white"
           />
         </div>
@@ -39,7 +56,13 @@ export default function ReleaseMetadata() {
           <label className="block text-sm mb-2">
             Language
           </label>
-          <select className="w-full bg-[#080b0a] border border-[#303b33] rounded-lg p-3 text-white">
+          <select
+            value={metadata.language}
+            onChange={(e) =>
+              updateMetadata({ language: e.target.value })
+            }
+            className="w-full bg-[#080b0a] border border-[#303b33] rounded-lg p-3 text-white"
+          >
             <option value="">Select language</option>
             <option>English</option>
             <option>Swahili</option>
@@ -54,7 +77,14 @@ export default function ReleaseMetadata() {
           <label className="block text-sm mb-2">
             Primary Music Genre
           </label>
-          <select className="w-full bg-[#080b0a] border border-[#303b33] rounded-lg p-3 text-white">
+          <select
+            value={release.genre}
+            onChange={(e) => {
+              updateRelease({ genre: e.target.value });
+              updateMetadata({ genre: e.target.value });
+            }}
+            className="w-full bg-[#080b0a] border border-[#303b33] rounded-lg p-3 text-white"
+          >
             <option value="">Select genre</option>
             <option>Afrobeats</option>
             <option>Hip Hop</option>
@@ -73,6 +103,10 @@ export default function ReleaseMetadata() {
           </label>
           <input
             type="text"
+            value={metadata.recordLabel}
+            onChange={(e) =>
+              updateMetadata({ recordLabel: e.target.value })
+            }
             placeholder="Independent / Label name"
             className="w-full bg-[#080b0a] border border-[#303b33] rounded-lg p-3 text-white"
           />
@@ -84,6 +118,10 @@ export default function ReleaseMetadata() {
           </label>
           <input
             type="text"
+            value={metadata.copyrightOwner}
+            onChange={(e) =>
+              updateMetadata({ copyrightOwner: e.target.value })
+            }
             placeholder="Copyright owner name"
             className="w-full bg-[#080b0a] border border-[#303b33] rounded-lg p-3 text-white"
           />
@@ -95,6 +133,10 @@ export default function ReleaseMetadata() {
           </label>
           <input
             type="number"
+            value={metadata.copyrightYear}
+            onChange={(e) =>
+              updateMetadata({ copyrightYear: e.target.value })
+            }
             placeholder="2026"
             min="1900"
             max="2100"
@@ -108,6 +150,12 @@ export default function ReleaseMetadata() {
           </label>
           <input
             type="text"
+            value={metadata.productionCredits}
+            onChange={(e) =>
+              updateMetadata({
+                productionCredits: e.target.value,
+              })
+            }
             placeholder="Producer / Production team"
             className="w-full bg-[#080b0a] border border-[#303b33] rounded-lg p-3 text-white"
           />
@@ -123,6 +171,12 @@ export default function ReleaseMetadata() {
         <label className="flex items-center gap-3 text-sm text-gray-300">
           <input
             type="checkbox"
+            checked={metadata.explicitContent}
+            onChange={(e) =>
+              updateMetadata({
+                explicitContent: e.target.checked,
+              })
+            }
             className="accent-[#b5e853] w-4 h-4"
           />
           This release contains explicit content.
