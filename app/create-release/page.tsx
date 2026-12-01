@@ -7,6 +7,7 @@ import ReleaseTracks from "@/components/ReleaseTracks";
 import ReleaseMetadata from "@/components/ReleaseMetadata";
 import DistributionSettings from "@/components/DistributionSettings";
 import ReleaseReview from "@/components/ReleaseReview";
+import { ReleaseFormProvider } from "@/components/ReleaseFormContext";
 export default function CreateReleasePage() {
   const [releaseType, setReleaseType] = useState("Single");
 
