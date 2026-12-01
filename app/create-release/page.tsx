@@ -3,6 +3,7 @@
 
 import { useState } from "react";
 import ReleaseArtwork from "@/components/ReleaseArtwork";
+import ReleaseTracks from "@/components/ReleaseTracks";
 export default function CreateReleasePage() {
   const [releaseType, setReleaseType] = useState("Single");
 
@@ -115,6 +116,8 @@ export default function CreateReleasePage() {
               </button>
             </div>
 <ReleaseArtwork />
+
+<ReleaseTracks />
           </div>
         </div>
 
