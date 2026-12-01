@@ -1,3 +1,4 @@
+import ReleaseMetadata from "@/components/ReleaseMetadata";
 
 "use client";
 
@@ -118,6 +119,9 @@ export default function CreateReleasePage() {
 <ReleaseArtwork />
 
 <ReleaseTracks />
+
+<ReleaseMetadata />
+            
           </div>
         </div>
 
