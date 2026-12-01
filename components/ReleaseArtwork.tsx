@@ -2,9 +2,10 @@
 "use client";
 
 import { useState } from "react";
-
+import { useReleaseForm } from "@/components/ReleaseFormContext";
 export default function ReleaseArtwork() {
   const [preview, setPreview] = useState<string | null>(null);
+  const { setArtwork } = useReleaseForm();
 
   function handleImageUpload(
     event: React.ChangeEvent<HTMLInputElement>
@@ -23,8 +24,9 @@ export default function ReleaseArtwork() {
       return;
     }
 
-    const imageUrl = URL.createObjectURL(file);
-    setPreview(imageUrl);
+   const imageUrl = URL.createObjectURL(file);
+setPreview(imageUrl);
+setArtwork(file);
   }
 
   return (
