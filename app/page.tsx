@@ -1,8 +1,4 @@
-import DashboardHeader from '@/components/DashboardHeader';
-import Sidebar from '@/components/Sidebar';
-import StatCard from '@/components/StatCard';
-import RecentReleases from '@/components/RecentReleases';
-import AnalyticsChart from '@/components/AnalyticsChart';
+
 export default function Home() {
   const stats = [
     { label: "Total Releases", value: "0", icon: "♫" },
