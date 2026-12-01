@@ -1,10 +1,11 @@
-import ReleaseMetadata from "@/components/ReleaseMetadata";
 
 "use client";
 
 import { useState } from "react";
 import ReleaseArtwork from "@/components/ReleaseArtwork";
 import ReleaseTracks from "@/components/ReleaseTracks";
+import ReleaseMetadata from "@/components/ReleaseMetadata";
+import DistributionSettings from "@/components/DistributionSettings";
 export default function CreateReleasePage() {
   const [releaseType, setReleaseType] = useState("Single");
 
@@ -121,6 +122,8 @@ export default function CreateReleasePage() {
 <ReleaseTracks />
 
 <ReleaseMetadata />
+
+<DistributionSettings />
             
           </div>
         </div>
