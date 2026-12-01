@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useReleaseForm } from "@/components/ReleaseFormContext";
 
 const platforms = [
   { name: "Spotify", category: "Streaming" },
@@ -19,23 +19,26 @@ const platforms = [
 ];
 
 export default function DistributionSettings() {
-  const [selected, setSelected] = useState<string[]>(
-    platforms.map((platform) => platform.name)
-  );
+  const { release, setDistributionPlatforms } =
+    useReleaseForm();
+
+  const selected = release.distributionPlatforms;
 
   function togglePlatform(name: string) {
-    setSelected((previous) =>
-      previous.includes(name)
-        ? previous.filter((item) => item !== name)
-        : [...previous, name]
-    );
+    const updated = selected.includes(name)
+      ? selected.filter((item) => item !== name)
+      : [...selected, name];
+
+    setDistributionPlatforms(updated);
   }
 
   function toggleAll() {
     if (selected.length === platforms.length) {
-      setSelected([]);
+      setDistributionPlatforms([]);
     } else {
-      setSelected(platforms.map((platform) => platform.name));
+      setDistributionPlatforms(
+        platforms.map((platform) => platform.name)
+      );
     }
   }
 
@@ -98,11 +101,11 @@ export default function DistributionSettings() {
                         {platform.name}
                       </span>
 
-                      <span className={`text-sm ${
+                      <span className={
                         isSelected
                           ? "text-[#b5e853]"
                           : "text-gray-500"
-                      }`}>
+                      }>
                         {isSelected ? "✓" : "+"}
                       </span>
                     </div>
